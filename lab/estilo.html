@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flistaile · Forja Heráldica · folha de estilo</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #0e1220; color: #dfe5f0; font: 500 15px/1.5 Barlow, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font: 800 44px/1 'Grenze Gotisch', serif; color: #f2c860; margin: 0 0 6px; }
+  h2 { font: 700 22px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .6px; text-transform: uppercase; color: #f3e3b0; margin: 34px 0 10px; }
+  p { margin: 0 0 10px; color: #b8c4dc; max-width: 70ch; }
+  ul.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 16px 0 0; }
+  ul.rules li { background: #182038; border: 1px solid #2c3a62; border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+  ul.rules b { color: #f2c860; display: block; font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  canvas { display: block; border-radius: 6px; box-shadow: 0 0 0 1px #2c3a62, 0 10px 30px #0008; max-width: 100%; height: auto !important; }
+  .row { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .row p { flex: 1 1 260px; }
+  .sw { display: inline-block; width: 14px; height: 14px; border: 2px solid #170c14; vertical-align: -2px; margin-right: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flistaile · Forja Heráldica</h1>
+  <p>Folha de estilo dos personagens, do cenário e dos efeitos, antes de redesenhar o jogo inteiro. Tudo é desenhado em código no canvas, como o jogo já faz, e respeita os mesmos tamanhos e posições: nada de jogabilidade muda.</p>
+  <ul class="rules">
+    <li><b>Luz</b>Sempre do alto à esquerda. Três tons duros por material: brilho quente, base, sombra fria.</li>
+    <li><b>Tinta</b>Contorno externo grosso e escuro; traços internos finos. Hachurado heráldico só no fundo das sombras.</li>
+    <li><b>Tinturas</b><span class="sw" style="background:#f2b42c"></span>ouro <span class="sw" style="background:#eef1f6"></span>prata <span class="sw" style="background:#c8262f"></span>goles <span class="sw" style="background:#2652b6"></span>blau <span class="sw" style="background:#2f8c3c"></span>sinopla <span class="sw" style="background:#251a22"></span>sable</li>
+    <li><b>Bestiário</b>Criaturas como feras de brasão: crinas e caudas em chama, língua de goles, garras de ouro, olhos bravos.</li>
+  </ul>
+
+  <h2>Na arena</h2>
+  <div class="row">
+    <canvas id="cvArena"></canvas>
+  </div>
+  <h2>No celular</h2>
+  <div class="row">
+    <canvas id="cvPhone"></canvas>
+    <p>A mesma cena na largura de um celular (360 px). O contorno grosso e as sombras duras mantêm herói, monstro e escudeiros separados do fundo mesmo pequenos.</p>
+  </div>
+
+  <h2>Herói e skins</h2>
+  <canvas id="cvHeroes"></canvas>
+  <h2>Escudos por nível</h2>
+  <canvas id="cvShields"></canvas>
+  <h2>Bestiário</h2>
+  <canvas id="cvMonsters"></canvas>
+  <h2>Variações de região e chefe</h2>
+  <canvas id="cvVariants"></canvas>
+  <h2>Efeitos</h2>
+  <canvas id="cvFx"></canvas>
+</main>
+<script src="estilo.js"></script>
+</body>
+</html>
