@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Flistaile — O Guardião dos Dois Escudos</title>
   <meta name="description" content="Flistaile é um jogo incremental: um herói com dois escudos enfrenta criaturas, coleta ouro e fica cada vez mais forte.">
-  <meta name="theme-color" content="#14111f">
+  <meta name="theme-color" content="#0e1015">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body>
   <div class="game">
@@ -41,6 +41,8 @@
       </div>
       <div class="arena-pins" id="arenaPins"></div>
       <div class="hint" id="hint">Clique na arena para golpear com o escudo!</div>
+      <!-- avisos: fitas heráldicas presas à arena (nunca cobrem a loja) -->
+      <div class="toasts" id="toasts"></div>
     </section>
 
     <!-- habilidades: coluna entre o cenário e os menus -->
@@ -110,8 +112,6 @@
     </aside>
   </div>
 
-  <div class="toasts" id="toasts"></div>
-
   <div class="modal" id="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h2 id="modalTitle"></h2>
@@ -121,6 +121,6 @@
   </div>
 
   <script src="assets/i18n.js?v=22"></script>
-  <script src="assets/game.js?v=23"></script>
+  <script src="assets/game.js?v=24"></script>
 </body>
 </html>

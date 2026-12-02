@@ -155,31 +155,31 @@
   const AC_BASE_RATE = 5;
 
   const BIOMES = [
-    { name: T('Campos Verdejantes'), lore: T('Onde tudo começa: gosmas e lobos rondam as fazendas de Égide.'), sky: ['#7ec0ff', '#d6efff'], hills: ['#8fcf7a', '#6eb35a'], ground: '#5fa83c', dirt: '#7a5a34', fx: 'leaves', clouds: true, sun: '#fff6c0',
+    { name: T('Campos Verdejantes'), lore: T('Onde tudo começa: gosmas e lobos rondam as fazendas de Égide.'), sky: ['#3f9cff', '#c4ecff'], hills: ['#6cc453', '#3f9a3a'], ground: '#4caa2c', dirt: '#7a4a22', fx: 'leaves', clouds: true, sun: '#fff6c0',
       variants: [['Outonal', 'Outonal', '#d98a2b'], ['Florido', 'Florida', '#e58fb6']],
       monsters: [['Gosma', 'slime', '#6ad04a'], ['Cogumelo Raivoso', 'mushroom', '#d9473f'], ['Lobo Cinzento', 'beast', '#8a8f99'], ['Goblin Saqueador', 'goblin', '#7cb342', 'm'], ['Planta Faminta', 'plant', '#4caf50', 'f']] },
-    { name: T('Floresta Sombria'), lore: T('As árvores sussurram. Algo voa entre os galhos.'), sky: ['#1e3a2e', '#5f8a66'], hills: ['#2f5a3a', '#244a2e'], ground: '#2f5a2a', dirt: '#3e2f22', fx: 'fireflies', moon: '#e8f5d0',
+    { name: T('Floresta Sombria'), lore: T('As árvores sussurram. Algo voa entre os galhos.'), sky: ['#0f3226', '#4f9a68'], hills: ['#226238', '#164a28'], ground: '#2a6e28', dirt: '#3a2414', fx: 'fireflies', moon: '#e8f5d0',
       variants: [['Musgoso', 'Musgosa', '#4f7a3a'], ['Noturno', 'Noturna', '#2e2a48']],
       monsters: [['Morcego Noturno', 'bat', '#5b3f7a'], ['Espírito do Bosque', 'ghost', '#9fe0c0'], ['Lobo Sombrio', 'beast', '#3e3a52'], ['Aranha da Mata', 'spider', '#5a4632', 'f'], ['Planta Carnívora', 'plant', '#3f8f3a', 'f']] },
-    { name: T('Cavernas de Cristal'), lore: T('Cristais brilham no escuro e golems guardam cada veio.'), sky: ['#15142b', '#3a3670'], hills: ['#2c2a52', '#232145'], ground: '#4a4560', dirt: '#2f2b40', fx: 'sparkle', stars: true, crystals: true,
+    { name: T('Cavernas de Cristal'), lore: T('Cristais brilham no escuro e golems guardam cada veio.'), sky: ['#0e0b2e', '#3a2c88'], hills: ['#2a2468', '#1c184e'], ground: '#4a3e78', dirt: '#28224a', fx: 'sparkle', stars: true, crystals: true,
       variants: [['Ametista', 'Ametista', '#9a5ae0'], ['Safira', 'Safira', '#3a7ae0']],
       monsters: [['Golem de Cristal', 'golem', '#7fd6ff'], ['Olho Errante', 'eye', '#c86bff'], ['Gosma Cristalina', 'slime', '#58e0e0'], ['Aranha de Cristal', 'spider', '#7fb0ff', 'f'], ['Esqueleto Mineiro', 'skeleton', '#e8e0cc', 'm']] },
-    { name: T('Deserto Escaldante'), lore: T('O sol castiga. Nas dunas, os mortos ainda caminham.'), sky: ['#f3a54e', '#ffe7a8'], hills: ['#e6b46a', '#d49a50'], ground: '#dcae62', dirt: '#b5823e', fx: 'dust', sun: '#fff1b0',
+    { name: T('Deserto Escaldante'), lore: T('O sol castiga. Nas dunas, os mortos ainda caminham.'), sky: ['#e2582a', '#ffd070'], hills: ['#e8923e', '#c96e2a'], ground: '#e3a246', dirt: '#b0662a', fx: 'dust', sun: '#fff1b0',
       variants: [['Arenoso', 'Arenosa', '#d8b070'], ['Escaldante', 'Escaldante', '#e0602a']],
       monsters: [['Chacal de Areia', 'beast', '#c08a4a'], ['Múmia Errante', 'ghost', '#e8dcb5'], ['Golem de Arenito', 'golem', '#d2a35f'], ['Serpente das Dunas', 'serpent', '#d9a441', 'f'], ['Esqueleto do Deserto', 'skeleton', '#f0e2c0', 'm']] },
-    { name: T('Pântano Pútrido'), lore: T('O ar pesa. Cada passo afunda na lama tóxica.'), sky: ['#3d4a32', '#8a9a66'], hills: ['#4f6038', '#3e4d2c'], ground: '#4a5a30', dirt: '#33301e', fx: 'spores',
+    { name: T('Pântano Pútrido'), lore: T('O ar pesa. Cada passo afunda na lama tóxica.'), sky: ['#24402a', '#8aaa50'], hills: ['#3f6a2a', '#2e521e'], ground: '#456e24', dirt: '#2e2a12', fx: 'spores',
       variants: [['Lodoso', 'Lodosa', '#5d5a2c'], ['Venenoso', 'Venenosa', '#8a3fbf']],
       monsters: [['Gosma Tóxica', 'slime', '#9acd32'], ['Cogumelo Venenoso', 'mushroom', '#8a4fbf'], ['Olho do Lodo', 'eye', '#7aa83a'], ['Serpente do Lodo', 'serpent', '#5f7a2a', 'f'], ['Goblin do Brejo', 'goblin', '#6b8e23', 'm']] },
-    { name: T('Tundra Congelada'), lore: T('Um vento cortante. Os escudos de Flistaile ficam cobertos de gelo.'), sky: ['#8fb9dc', '#eef7ff'], hills: ['#dbe9f5', '#c3d8ea'], ground: '#e9f3fb', dirt: '#9fb5c8', fx: 'snow', clouds: true,
+    { name: T('Tundra Congelada'), lore: T('Um vento cortante. Os escudos de Flistaile ficam cobertos de gelo.'), sky: ['#3f86d0', '#e4f4ff'], hills: ['#cfe4f8', '#a6c6e6'], ground: '#e6f2fc', dirt: '#7c9cc4', fx: 'snow', clouds: true,
       variants: [['Ártico', 'Ártica', '#bfe6ff'], ['Nevado', 'Nevada', '#f4f8ff']],
       monsters: [['Lobo do Gelo', 'beast', '#cfe6f5'], ['Golem de Gelo', 'golem', '#9fd8ff'], ['Espectro Gélido', 'ghost', '#bfe8ff'], ['Goblin da Neve', 'goblin', '#9fc3d6', 'm'], ['Aranha Glacial', 'spider', '#bfe0f5', 'f']] },
-    { name: T('Cratera Vulcânica'), lore: T('O chão ferve. Até as gosmas aqui são de magma.'), sky: ['#2a0a08', '#a3361a'], hills: ['#4a1a12', '#33110c'], ground: '#3b2420', dirt: '#24130f', fx: 'embers', lava: true,
+    { name: T('Cratera Vulcânica'), lore: T('O chão ferve. Até as gosmas aqui são de magma.'), sky: ['#260404', '#cc3a14'], hills: ['#52140a', '#340c06'], ground: '#3e1c14', dirt: '#200a06', fx: 'embers', lava: true,
       variants: [['Incandescente', 'Incandescente', '#ffb43a'], ['Carbonizado', 'Carbonizada', '#3a2e2a']],
       monsters: [['Gosma de Magma', 'slime', '#ff6a1a'], ['Morcego Ígneo', 'bat', '#ff4a2a'], ['Golem de Obsidiana', 'golem', '#3a2f45'], ['Serpente de Fogo', 'serpent', '#ff5a1a', 'f'], ['Esqueleto Ardente', 'skeleton', '#ffcf9a', 'm']] },
-    { name: T('Ruínas Celestes'), lore: T('Templos flutuam acima das nuvens, vigiados por olhos dourados.'), sky: ['#6f7fff', '#ffd6f5'], hills: ['#c8bfff', '#b0a6f0'], ground: '#cfc8ec', dirt: '#9a90c8', fx: 'motes', clouds: true,
+    { name: T('Ruínas Celestes'), lore: T('Templos flutuam acima das nuvens, vigiados por olhos dourados.'), sky: ['#4f5cff', '#ffc4ee'], hills: ['#b2a4ff', '#9684f0'], ground: '#c6bcf2', dirt: '#8a76d2', fx: 'motes', clouds: true,
       variants: [['Estelar', 'Estelar', '#7fa0ff'], ['Rosado', 'Rosada', '#ffa8d8']],
       monsters: [['Olho Celestial', 'eye', '#ffd84a'], ['Guardião Alado', 'bat', '#f0f0ff'], ['Espírito Astral', 'ghost', '#c9a8ff'], ['Planta Celeste', 'plant', '#ff9ad5', 'f'], ['Serpente Alada', 'serpent', '#a8e0ff', 'f']] },
-    { name: T('Abismo Eterno'), lore: T('O fim do mundo conhecido. Lá no fundo, algo devora estrelas.'), sky: ['#05030d', '#2a0f3d'], hills: ['#1a0a2a', '#12061f'], ground: '#1a0f26', dirt: '#0d0714', fx: 'void', stars: true,
+    { name: T('Abismo Eterno'), lore: T('O fim do mundo conhecido. Lá no fundo, algo devora estrelas.'), sky: ['#05020e', '#3c0f58'], hills: ['#220c3a', '#150626'], ground: '#1e0e30', dirt: '#0d0616', fx: 'void', stars: true,
       variants: [['Abissal', 'Abissal', '#2a1a5a'], ['Carmesim', 'Carmesim', '#c0103a']],
       monsters: [['Devorador', 'beast', '#6a1a8a'], ['Olho do Vazio', 'eye', '#ff2a6a'], ['Sombra Primordial', 'ghost', '#4a3a7a'], ['Aranha do Vazio', 'spider', '#3a2a4a', 'f'], ['Esqueleto Ancestral', 'skeleton', '#b8a8d8', 'm']] },
   ];
@@ -768,19 +768,19 @@
   }
   const shade = (c, t) => (t >= 0 ? mix(c, '#ffffff', t) : mix(c, '#000000', -t));
   // ---- contorno estilo desenho animado ----
-  const OLC = '#1b1426';
+  const OLC = '#0e0812';
   let OL = false;
   function outline(on) { OL = on; }
-  function strokeOL(lw) { ctx.strokeStyle = OLC; ctx.lineWidth = lw || 3; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+  function strokeOL(lw) { ctx.strokeStyle = OLC; ctx.lineWidth = lw || 3.8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
   function fillOL() { ctx.fill(); if (OL) strokeOL(); }
   function ellipse(x, y, rx, ry, rot) {
     rx = Math.max(0, rx); ry = Math.max(0, ry);
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); ctx.fill();
-    if (OL && rx > 2.5 && ry > 2.5) strokeOL(Math.min(3, Math.min(rx, ry) * 0.3));
+    if (OL && rx > 2.5 && ry > 2.5) strokeOL(Math.min(3.8, Math.min(rx, ry) * 0.36));
   }
   function rrect(x, y, w, h, r) {
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill();
-    if (OL) strokeOL(Math.min(3, Math.min(w, h) * 0.25));
+    if (OL) strokeOL(Math.min(3.8, Math.min(w, h) * 0.3));
   }
   function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -873,8 +873,8 @@
   function buildVignette() {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d');
-    const v = g.createRadialGradient(W / 2, H * 0.52, H * 0.38, W / 2, H * 0.52, W * 0.7);
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,5,24,.5)');
+    const v = g.createRadialGradient(W / 2, H * 0.55, H * 0.3, W / 2, H * 0.55, W * 0.66);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(0.6, 'rgba(14,6,18,.18)'); v.addColorStop(1, 'rgba(10,4,16,.66)');
     g.fillStyle = v; g.fillRect(0, 0, W, H);
     vignette = c;
   }
@@ -891,6 +891,17 @@
     const g = c.getContext('2d');
     g.setTransform(s, 0, 0, s, -X0 * s, -Y0 * s);
     const R = rng(idx * 131 + 7);
+    // desenha um grupo num calque próprio e contorna com tinta (8 cópias deslocadas da silhueta)
+    const inked = (draw, lw, col) => {
+      const L = document.createElement('canvas'); L.width = c.width; L.height = c.height;
+      const lg = L.getContext('2d'); lg.setTransform(s, 0, 0, s, -X0 * s, -Y0 * s); draw(lg);
+      const Sx = document.createElement('canvas'); Sx.width = c.width; Sx.height = c.height;
+      const sx = Sx.getContext('2d'); sx.drawImage(L, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = col; sx.fillRect(0, 0, Sx.width, Sx.height);
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+      const d = lw * s;
+      for (let a = 0; a < 8; a++) g.drawImage(Sx, Math.cos(a * Math.PI / 4) * d, Math.sin(a * Math.PI / 4) * d);
+      g.drawImage(L, 0, 0); g.restore();
+    };
 
     // céu: do topo visível até o horizonte, com brilho perto do horizonte
     const sky = g.createLinearGradient(0, Math.min(0, Y0), 0, GROUND);
@@ -908,7 +919,23 @@
       }
       g.globalAlpha = 1;
     }
+    if (!b.stars) {
+      for (let i = 0; i < 7; i++) {
+        const cy = Y0 + 30 + R() * Math.max(40, GROUND - 190 - Y0), cx = X0 + R() * SW, rw = 110 + R() * 220, rh = 5 + R() * 8;
+        const tone = Math.min(1, Math.max(0, (cy - Y0) / (GROUND - Y0)));
+        g.globalAlpha = 0.75; g.fillStyle = mix(mix(b.sky[0], b.sky[1], Math.min(1, tone + 0.45)), '#ffffff', 0.12);
+        g.beginPath(); g.ellipse(cx, cy, rw, rh, 0, 0, Math.PI * 2); g.fill();
+        g.globalAlpha = 0.5; g.fillStyle = mix(b.sky[0], OLC, 0.25);
+        g.beginPath(); g.ellipse(cx + rw * 0.08, cy + rh * 0.55, rw * 0.8, rh * 0.32, 0, 0, Math.PI * 2); g.fill();
+        g.globalAlpha = 0.55; g.fillStyle = mix(b.sky[1], '#ffffff', 0.5);
+        g.beginPath(); g.ellipse(cx - rw * 0.12, cy - rh * 0.4, rw * 0.66, rh * 0.42, 0, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
     if (b.sun) {
+      g.save(); g.lineWidth = 7;
+      for (const [r, a] of [[52, 0.28], [74, 0.18], [100, 0.11], [130, 0.06]]) { g.globalAlpha = a; g.strokeStyle = b.sun; g.beginPath(); g.arc(720, 80, r, 0, Math.PI * 2); g.stroke(); }
+      g.restore();
       g.save(); g.globalAlpha = 0.08; g.fillStyle = b.sun;
       for (let i = 0; i < 9; i++) {
         const a = Math.PI * 0.5 + i * 0.17 + R() * 0.05, len = 900;
@@ -945,8 +972,9 @@
         g.beginPath(); g.moveTo(px, py); g.lineTo(px + (bx2 - px) * 0.5, py + (by - py) * 0.5); g.lineTo(px + (ax - px) * 0.12, py + (ay - py) * 0.35); g.closePath(); g.fill();
       }
     };
-    range(GROUND - 120, 120, mix(b.hills[0], b.sky[1], 0.72), mix(b.sky[1], '#ffffff', 0.35) + '66');
-    range(GROUND - 95, 95, mix(b.hills[0], b.sky[1], 0.5), mix(b.hills[0], '#ffffff', 0.3) + '55');
+    range(GROUND - 150, 150, mix(b.hills[0], b.sky[1], 0.84), mix(b.sky[1], '#ffffff', 0.45) + '55');
+    range(GROUND - 120, 120, mix(b.hills[0], b.sky[1], 0.66), mix(b.sky[1], '#ffffff', 0.35) + '66');
+    range(GROUND - 95, 95, mix(shade(b.hills[1], -0.1), b.sky[1], 0.42), mix(b.hills[0], '#ffffff', 0.3) + '66');
     // névoa sobre as montanhas
     const haze = g.createLinearGradient(0, GROUND - 210, 0, GROUND);
     haze.addColorStop(0, b.sky[1] + '00'); haze.addColorStop(1, b.sky[1] + '99');
@@ -961,28 +989,38 @@
       g.fillStyle = hg; g.beginPath(); g.moveTo(X0, GROUND);
       for (let x = X0; x <= X1 + 10; x += 8) g.lineTo(x, yAt(x));
       g.lineTo(X1 + 10, GROUND); g.closePath(); g.fill();
-      g.strokeStyle = shade(b.hills[layer], 0.28); g.lineWidth = 2.5; g.lineJoin = 'round';
-      g.beginPath(); for (let x = X0; x <= X1 + 10; x += 8) { const y = yAt(x) + 1.5; if (x === X0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke();
+      // faixa de sombra nítida (sombreado em degraus)
+      g.fillStyle = shade(b.hills[layer], -0.22); g.beginPath(); g.moveTo(X0, GROUND);
+      for (let x = X0; x <= X1 + 10; x += 8) g.lineTo(x, yAt(x) + amp * 0.55 + Math.sin(x * f1 * 3.1 + ph) * amp * 0.25 + 10);
+      g.lineTo(X1 + 10, GROUND); g.closePath(); g.fill();
+      g.strokeStyle = shade(b.hills[layer], 0.32); g.lineWidth = 3; g.lineJoin = 'round';
+      g.beginPath(); for (let x = X0; x <= X1 + 10; x += 8) { const y = yAt(x) + 2.5; if (x === X0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke();
+      g.strokeStyle = mix(shade(b.hills[layer], -0.6), OLC, 0.4); g.globalAlpha = layer ? 0.8 : 0.5; g.lineWidth = layer ? 2.4 : 1.6;
+      g.beginPath(); for (let x = X0; x <= X1 + 10; x += 8) { const y = yAt(x); if (x === X0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); g.globalAlpha = 1;
     };
     hill(0);
     // elementos distantes espalhados por toda a largura
     const nFar = Math.ceil(SW / 110);
-    for (let i = 0; i < nFar; i++) {
-      const x = X0 + (i + R() * 0.8) * (SW / nFar), sc = 0.42 + R() * 0.2;
-      PROPS[P.far[0]](g, x, GROUND - 55 - R() * 22, sc, mix(P.far[1], b.sky[1], 0.35), R);
-    }
+    inked((lg) => {
+      for (let i = 0; i < nFar; i++) {
+        const x = X0 + (i + R() * 0.8) * (SW / nFar), sc = 0.42 + R() * 0.2;
+        PROPS[P.far[0]](lg, x, GROUND - 55 - R() * 22, sc, mix(P.far[1], b.sky[1], 0.25), R);
+      }
+    }, 1, mix(shade(b.hills[0], -0.55), b.sky[1], 0.25));
     hill(1);
     if (b.crystals) {
       const nc = Math.ceil(SW / 150);
       for (let i = 0; i < nc; i++) PROPS.crystal(g, X0 + R() * SW, GROUND - 8, 0.35 + R() * 0.2, ['#7fd6ff', '#c86bff', '#58e0e0'][i % 3] + 'aa', R);
     }
     // elementos próximos só nas bordas, longe dos lutadores
-    for (let x = X0 + 20 + R() * 30; x < X1; x += 80 + R() * 40) {
-      if (x > 195 && x < 755) continue;
-      PROPS[P.near[0]](g, x, GROUND - 2, 0.8 + R() * 0.35, P.near[1], R);
-    }
-    PROPS.rock(g, 120 + R() * 40, GROUND - 2, 0.6, P.rock, R);
-    PROPS.rock(g, 820 + R() * 40, GROUND - 2, 0.75, P.rock, R);
+    inked((lg) => {
+      for (let x = X0 + 20 + R() * 30; x < X1; x += 80 + R() * 40) {
+        if (x > 195 && x < 755) continue;
+        PROPS[P.near[0]](lg, x, GROUND - 2, 0.8 + R() * 0.35, P.near[1], R);
+      }
+      PROPS.rock(lg, 120 + R() * 40, GROUND - 2, 0.6, P.rock, R);
+      PROPS.rock(lg, 820 + R() * 40, GROUND - 2, 0.75, P.rock, R);
+    }, 2.2, OLC);
 
     // chão: faixa de grama, terra com camadas e pedrinhas
     const gg = g.createLinearGradient(0, GROUND - 8, 0, Y1);
@@ -990,24 +1028,30 @@
     gg.addColorStop(Math.min(0.21, 17 / (Y1 - GROUND + 8)), shade(b.dirt, 0.1)); gg.addColorStop(1, shade(b.dirt, -0.5));
     g.fillStyle = gg; g.fillRect(X0, GROUND - 8, SW, Y1 - GROUND + 8);
     // camadas onduladas da terra
-    for (let L = 0; L < 4; L++) {
-      const y0 = GROUND + 26 + L * 28 + R() * 8;
+    for (let L = 0; L < 5; L++) {
+      const y0 = GROUND + 30 + L * 30 + R() * 8;
       if (y0 > Y1) break;
-      g.strokeStyle = shade(b.dirt, -0.18 - L * 0.06); g.lineWidth = 2; g.globalAlpha = 0.55;
-      g.beginPath();
-      for (let x = X0; x <= X1; x += 12) { const y = y0 + Math.sin(x * 0.02 + L * 2) * 3; if (x === X0) g.moveTo(x, y); else g.lineTo(x, y); }
-      g.stroke(); g.globalAlpha = 1;
+      const wv = (x) => y0 + Math.sin(x * 0.018 + L * 2) * 4 + Math.sin(x * 0.05 + L) * 1.5;
+      g.fillStyle = shade(b.dirt, -0.06 - L * 0.07); g.globalAlpha = 0.7;
+      g.beginPath(); g.moveTo(X0, Y1 + 2);
+      for (let x = X0; x <= X1 + 12; x += 12) g.lineTo(x, wv(x));
+      g.lineTo(X1 + 12, Y1 + 2); g.closePath(); g.fill();
+      g.strokeStyle = shade(b.dirt, -0.42 - L * 0.04); g.lineWidth = 1.6; g.globalAlpha = 0.55;
+      g.beginPath(); for (let x = X0; x <= X1 + 12; x += 12) { if (x === X0) g.moveTo(x, wv(x)); else g.lineTo(x, wv(x)); } g.stroke();
+      g.globalAlpha = 1;
     }
     // borda da grama
     g.fillStyle = shade(b.ground, 0.12);
     for (let x = X0; x <= X1; x += 14) { g.beginPath(); g.arc(x + R() * 4, GROUND - 7, 7 + R() * 3, Math.PI, 0); g.fill(); }
-    g.fillStyle = shade(b.ground, -0.28); g.fillRect(X0, GROUND + 3, SW, 3);
+    g.fillStyle = shade(b.ground, -0.3); g.fillRect(X0, GROUND + 3, SW, 4);
+    g.fillStyle = mix(shade(b.ground, -0.6), OLC, 0.35); g.fillRect(X0, GROUND + 7, SW, 1.6);
     // pedrinhas com luz e sombra
     const nStones = Math.round(SW * (Y1 - GROUND) / 1100);
     for (let i = 0; i < nStones; i++) {
       const sx2 = X0 + R() * SW, sy2 = GROUND + 16 + R() * (Y1 - GROUND - 18), r = 2 + R() * 6;
       g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(sx2 + 1, sy2 + r * 0.4, r, r * 0.45, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = shade(b.dirt, -0.22); g.beginPath(); g.ellipse(sx2, sy2, r, r * 0.6, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = mix(shade(b.dirt, -0.6), OLC, 0.3); g.lineWidth = r > 4 ? 1.4 : 0.9; g.stroke();
       g.fillStyle = shade(b.dirt, 0.22); g.beginPath(); g.ellipse(sx2 - r * 0.25, sy2 - r * 0.2, r * 0.45, r * 0.22, 0, 0, Math.PI * 2); g.fill();
     }
     // tufos de capim
@@ -1083,7 +1127,7 @@
     const prevOL = OL;
     ctx.save();
     if (alpha !== undefined) ctx.globalAlpha = alpha;
-    if (prevOL) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+    if (prevOL) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
     OL = false;
     if (tier.glow) { ctx.shadowColor = tier.glow; ctx.shadowBlur = 16 + Math.sin(t * 3) * 6 + Math.max(0, level - TIERS.length + 1) * 2; }
     shieldPath(w, h);
@@ -1143,12 +1187,12 @@
   // ---- herói ----
   function limb(x1, y1, x2, y2, col, w) {
     ctx.lineCap = 'round';
-    ctx.strokeStyle = OLC; ctx.lineWidth = w + 5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.strokeStyle = OLC; ctx.lineWidth = w + 6.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   }
   function steel(x0, y0, x1, y1) {
     const g = ctx.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, '#f4f7fb'); g.addColorStop(0.45, '#b4bfcc'); g.addColorStop(1, '#5f6b7e');
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, '#d8e0ea'); g.addColorStop(0.31, '#aab6c6'); g.addColorStop(0.62, '#94a2b6'); g.addColorStop(0.63, '#5c6880'); g.addColorStop(1, '#3e4860');
     return g;
   }
   // ---- skins do herói: só mudam as cores ----
@@ -1227,7 +1271,7 @@
     ctx.save();
     if (HSKIN === 'floresta') {
       const r = Math.min(w, h) * 0.52;
-      if (ol) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.stroke(); }
+      if (ol) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.stroke(); }
       OL = false;
       const g = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
       g.addColorStop(0, back ? '#94643a' : '#b8844c'); g.addColorStop(0.6, '#7a4e26'); g.addColorStop(1, '#4a2e14');
@@ -1242,7 +1286,7 @@
       ctx.fillStyle = '#ffd24a'; ellipse(0, 0, 4, 4);
     } else if (HSKIN === 'gelo') {
       for (const [x, y, a, l] of [[-w * 0.4, -h * 0.4, -2.3, 15], [w * 0.4, -h * 0.4, -0.84, 15], [0, -h * 0.5, -Math.PI / 2, 13], [-w * 0.5, -h * 0.02, Math.PI, 12], [w * 0.5, -h * 0.02, 0, 12], [-w * 0.3, h * 0.32, 2.3, 11], [w * 0.3, h * 0.32, 0.84, 11]]) iceSpike(x, y, a, l, 5);
-      if (ol) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+      if (ol) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
       OL = false;
       shieldPath(w, h);
       const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
@@ -1261,7 +1305,7 @@
       ctx.strokeStyle = '#e8f8ff'; ctx.lineWidth = 4; shieldPath(w, h); ctx.stroke();
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(0, -h * 0.3); ctx.lineTo(w * 0.12, -h * 0.08); ctx.lineTo(0, h * 0.14); ctx.lineTo(-w * 0.12, -h * 0.08); ctx.closePath(); ctx.fill();
     } else if (HSKIN === 'sombra') {
-      if (ol) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+      if (ol) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
       OL = false;
       shieldPath(w, h);
       const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
@@ -1281,7 +1325,7 @@
       const C = HSKIN === 'ouro'
         ? { glow: '#ffe27a', stops: ['#fffbe0', '#ffd84a', '#c8891c', '#ffe68a', '#a8700f'], rim: '#fff3c0', inner: '#a8700f', gem: '#ffcf4a', spark: '#fff6c8' }
         : { glow: '#dfeaff', stops: ['#ffffff', '#e2e8f2', '#8e9ab0', '#f4f8ff', '#5e687c'], rim: '#ffffff', inner: '#5e687c', gem: '#cfe0ff', spark: '#ffffff' };
-      if (ol) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+      if (ol) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
       OL = false;
       ctx.shadowColor = C.glow; ctx.shadowBlur = 16 + Math.sin(t * 3) * 6;
       shieldPath(w, h);
@@ -1303,7 +1347,7 @@
       sparkleAt(-w * 0.22, -h * 0.28, 7, Math.max(0, Math.sin(t * 2.3)), C.spark);
       sparkleAt(w * 0.2, h * 0.12, 6, Math.max(0, Math.sin(t * 2.3 + 2)), C.spark);
     } else if (HSKIN === 'vulcao') {
-      if (ol) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+      if (ol) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
       OL = false;
       shieldPath(w, h);
       const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
@@ -1336,7 +1380,7 @@
   }
   // escudo real do Flistaile: campo azul, borda de ouro e estrela branca
   function drawRoyalShield(w, h, t, ol) {
-    if (ol) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+    if (ol) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
     const was = OL; OL = false;
     ctx.save();
     ctx.shadowColor = '#ffe68a'; ctx.shadowBlur = 10 + Math.sin(t * 2.5) * 4;
@@ -1669,7 +1713,8 @@
   const fc = (c) => (flashT > 0 ? mix(c, '#ffe0c8', flashT * 0.22) : c);
   function bodyGrad(c, x, y, r) {
     const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.08, x, y, r * 1.1);
-    g.addColorStop(0, fc(shade(c, 0.35))); g.addColorStop(0.55, fc(c)); g.addColorStop(1, fc(shade(c, -0.35)));
+    g.addColorStop(0, fc(shade(c, 0.5))); g.addColorStop(0.2, fc(shade(c, 0.28))); g.addColorStop(0.215, fc(c));
+    g.addColorStop(0.66, fc(c)); g.addColorStop(0.675, fc(shade(c, -0.28))); g.addColorStop(1, fc(shade(c, -0.45)));
     return g;
   }
   function eyes(x1, x2, y, r, angry, pupil) {
@@ -1690,7 +1735,7 @@
   // traço com contorno (pernas, caules, pescoços)
   function curveOL(col, w, fn) {
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = OLC; ctx.lineWidth = w + 5; ctx.beginPath(); fn(); ctx.stroke();
+    ctx.strokeStyle = OLC; ctx.lineWidth = w + 6.5; ctx.beginPath(); fn(); ctx.stroke();
     ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); fn(); ctx.stroke();
   }
   const NEW_SHAPES = {
@@ -2034,7 +2079,7 @@
       }
     }
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.fillStyle = 'rgba(0,0,0,.28)'; if (!k) ellipse(0, 2, 64 * s, 11 * s);
+    ctx.fillStyle = 'rgba(20,6,10,.4)'; if (!k) ellipse(0, 2, 64 * s, 11 * s);
     if (M.variant === 'ouro') {
       const ag = ctx.createRadialGradient(0, -70 * s, 10, 0, -70 * s, 120 * s);
       ag.addColorStop(0, `rgba(255,214,90,${0.3 + 0.12 * Math.sin(t * 5)})`); ag.addColorStop(1, 'rgba(255,214,90,0)');
@@ -2132,14 +2177,55 @@
       }
     }
     ctx.globalAlpha = 1;
-    ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    drawFloats();
+  }
+
+  // números estampados: aterrissam grandes e assentam; golpes comuns se espalham em faixas
+  // e os mais antigos encolhem e somem antes, para o mais novo ficar sempre legível
+  const FLOAT_INK = {
+    '#ffffff': ['#ffffff', '#e4eaf2', '#9aa8bc'],
+    '#ff9a3c': ['#fff2b8', '#ffb030', '#d8401a'],
+    '#ffd24a': ['#fff8cc', '#ffd24a', '#c0800e'],
+    '#9fd8ff': ['#f0faff', '#8fd0ff', '#2f78c8'],
+    '#ffb14a': ['#fff2b8', '#ffb14a', '#c8501a'],
+  };
+  const LANES = [[0, 0], [-68, 14], [68, 6], [-36, -12], [36, -4]];
+  let floatLane = 0;
+  function drawFloats() {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+    // em telas pequenas o cenário encolhe; os números crescem para continuar legíveis
+    const boost = Math.min(1.7, Math.max(1, 0.8 / ((cv.clientWidth || cam.vw) / cam.vw)));
+    let plain = 0;
+    for (const f of floats) if (f.color === '#ffffff') plain++;
+    let seen = 0;
     for (const f of floats) {
+      if (f.lane === undefined) { f.lane = floatLane++; f.tilt = (Math.random() - 0.5) * 0.12; }
       const k = f.life / f.max;
-      ctx.globalAlpha = Math.max(0, 1 - k * k);
-      const sc = k < 0.12 ? 0.6 + (k / 0.12) * 0.4 : 1;
-      ctx.font = `800 ${Math.round(f.size * sc)}px Nunito, sans-serif`;
-      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,10,30,.85)';
-      ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+      const crit = f.color === '#ff9a3c' || f.color === '#ffb14a';
+      let a = Math.max(0, 1 - k * k * k), sc = k < 0.09 ? 1.4 - (k / 0.09) * 0.4 : 1, dx = 0, dy = 0;
+      if (f.color === '#ffffff') {
+        const age = plain - 1 - seen++; // 0 = o mais novo
+        const L = LANES[f.lane % LANES.length]; dx = L[0]; dy = L[1];
+        a *= Math.max(0.15, 1 - age * 0.2); sc *= Math.max(0.72, 1 - age * 0.06);
+      }
+      if (a <= 0.01) continue;
+      const size = Math.round(f.size * sc * boost * (crit ? 1.25 : 1.15));
+      const ink = FLOAT_INK[f.color] || [shade(f.color, 0.6), f.color, shade(f.color, -0.35)];
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.translate(f.x + dx, f.y + dy); ctx.rotate(f.tilt * (crit ? 1.8 : 1));
+      ctx.font = `800 ${size}px "Barlow Condensed", Barlow, Nunito, sans-serif`;
+      const lw = Math.max(4, size * 0.24), depth = Math.max(2, size * 0.1);
+      // relevo: base escura deslocada, contorno de tinta, face com faixas e brilho no topo
+      ctx.fillStyle = OLC; ctx.strokeStyle = OLC; ctx.lineWidth = lw;
+      ctx.strokeText(f.text, 0, depth); ctx.fillText(f.text, 0, depth);
+      ctx.strokeText(f.text, 0, 0);
+      const gr = ctx.createLinearGradient(0, -size * 0.72, 0, 0);
+      gr.addColorStop(0, ink[0]); gr.addColorStop(0.42, ink[1]); gr.addColorStop(0.58, ink[1]); gr.addColorStop(0.6, ink[2]); gr.addColorStop(1, shade(ink[2], -0.1));
+      ctx.fillStyle = gr; ctx.fillText(f.text, 0, 0);
+      ctx.globalAlpha = a * 0.55; ctx.lineWidth = 1; ctx.strokeStyle = '#ffffff';
+      ctx.save(); ctx.beginPath(); ctx.rect(-400, -size, 800, size * 0.45); ctx.clip(); ctx.strokeText(f.text, 0, 0); ctx.restore();
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
@@ -2280,7 +2366,7 @@
   }
   // escudo roxo de cometa (o que cai do céu)
   function cometShield(w, h, t) {
-    if (OL) { shieldPath(w, h); ctx.lineWidth = 9; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
+    if (OL) { shieldPath(w, h); ctx.lineWidth = 11; ctx.strokeStyle = OLC; ctx.lineJoin = 'round'; ctx.stroke(); }
     const was = OL; OL = false;
     ctx.save();
     ctx.shadowColor = '#c08aff'; ctx.shadowBlur = 16 + Math.sin(t * 3) * 6;
