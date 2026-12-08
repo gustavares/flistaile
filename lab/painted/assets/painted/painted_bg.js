@@ -1,8 +1,12 @@
 // Calm painted arena for Flistaile: the plate stays still except the trees (slow gusts, more at the
 // tops) and the clouds (drifting slowly behind the leaves and above the hills).
 //
-//   const bg = PaintedBg({plate, skybg, layers});   // three loaded images (scripts/flistaile/paintlayers.py)
-//   bg.draw(ctx, t, view)   // view = {ox, oy, vw, vh} in arena px; ctx already in arena space
+//   const bg = PaintedBg({plate, skybg, layers}, gameCanvas);   // images from scripts/flistaile/paintlayers.py
+//   bg.draw(ctx, t, view)   // view = {ox, oy, vw, vh} in arena px; ctx already in arena space (shake included)
+//
+// The painting is its own WebGL canvas laid exactly behind the game canvas, which stays transparent where
+// the background was: the browser composites the two layers, so nothing is copied between canvases per
+// frame (that copy cut the frame rate several times over). The game's camera shake is read from ctx.
 //
 // The plate spans arena x 0..PLATE_W (2:1); past its edges it is mirrored (darkening upward).
 (function (root) {
@@ -34,8 +38,21 @@ void main(){
   if (uv.y < 0.0) c = mix(c, vec3(0.05, 0.06, 0.2), 0.75 * smoothstep(0.0, 0.4, -uv.y));
   gl_FragColor = vec4(c, 1.0);
 }`;
-  function PaintedBg(img) {
+  function PaintedBg(img, game) {
     const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;pointer-events:none;display:block;margin:0;';
+    game.parentNode.insertBefore(cv, game);
+    if (getComputedStyle(game).position === 'static') game.style.position = 'relative';
+    // keep the layer on the game canvas's box (offsets read only when it resizes, not every frame)
+    const place = () => {
+      const st = cv.style, cs = getComputedStyle(game);
+      st.left = game.offsetLeft + 'px'; st.top = game.offsetTop + 'px';
+      st.width = game.offsetWidth + 'px'; st.height = game.offsetHeight + 'px'; st.borderRadius = cs.borderRadius;
+    };
+    place();
+    if (root.ResizeObserver) new ResizeObserver(place).observe(game);
+    root.addEventListener('resize', place);
     const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: false });
     if (!gl) return null;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
@@ -57,13 +74,17 @@ void main(){
     gl.uniform2f(U('px'), 1 / img.plate.width, 1 / img.plate.height);
     gl.uniform4f(U('band'), 0.16, 0.64, 0.004, 0);     // u0, u1, drift (plate widths per second)
     const PH = PLATE_W * img.plate.height / img.plate.width;
-    function draw(ctx, t, v, devW, devH) {
-      if (cv.width !== devW || cv.height !== devH) { cv.width = devW; cv.height = devH; }
-      gl.viewport(0, 0, devW, devH);
-      gl.uniform4f(U('view'), v.ox / PLATE_W, v.oy / PH, (v.ox + v.vw) / PLATE_W, (v.oy + v.vh) / PH);
+    const TEX = img.plate.width / PLATE_W;              // plate texels per arena px
+    function draw(ctx, t) {
+      // the arena px the game canvas's top-left shows (its transform includes the shake)
+      const m = ctx.getTransform(), x0 = -m.e / m.a, y0 = -m.f / m.d;
+      // no finer than the plate's own texels: past that the shader only interpolates what CSS scaling would
+      const k = Math.min(1, TEX / m.a), W = Math.round(game.width * k), H = Math.round(game.height * k);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; place(); }
+      gl.viewport(0, 0, W, H);
+      gl.uniform4f(U('view'), x0 / PLATE_W, y0 / PH, (x0 + game.width / m.a) / PLATE_W, (y0 + game.height / m.d) / PH);
       gl.uniform1f(U('t'), t);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      ctx.drawImage(cv, v.ox, v.oy, v.vw, v.vh);
     }
     return { draw };
   }

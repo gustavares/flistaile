@@ -1557,10 +1557,8 @@
       const hx = heroX();
       const bL = hero.bashL > 0 ? Math.sin((1 - hero.bashL) * Math.PI) : 0;
       const bR = hero.bashR > 0 ? Math.sin((1 - hero.bashR) * Math.PI) : 0;
-      const run = Math.min(1, Math.abs(hero.vel));
       ctx.fillStyle = 'rgba(10,8,30,.35)'; ellipse(hx, GROUND + 2, 50 + Math.max(bL, bR) * 6, 9);
-      window.__painted.hero.draw(ctx, hx, GROUND, { t, run, step: hero.step, vel: hero.vel, bL, bR,
-        hop: -Math.abs(Math.sin(hero.step)) * 6 * run, scale: 0.115 });
+      window.__painted.hero.draw(ctx, hx, GROUND, { t, step: hero.step, vel: hero.vel, pos: hero.pos, bL, bR, scale: 0.115 });
       return;
     }
     const hx = heroX();
@@ -2448,7 +2446,7 @@
     // cenário pré-desenhado no tamanho exato da tela (sem esticar); refeito ao mudar de região ou de tamanho
     const bgKey = `${bi}|${Math.round(ox)}|${Math.round(oy)}|${Math.round(vw)}|${Math.round(vh)}|${cs.toFixed(3)}`;
     if (window.__painted && window.__painted.bg) {
-      window.__painted.bg.draw(ctx, t, cam, cv.width, cv.height);   // lab: the painted arena
+      window.__painted.bg.draw(ctx, t);   // lab: the painted arena (its own layer behind this canvas)
     } else {
       if (bgCache.key !== bgKey) buildBg(bi, bgKey);
       ctx.drawImage(bgCache.canvas, bgCache.x, bgCache.y, bgCache.w, bgCache.h);

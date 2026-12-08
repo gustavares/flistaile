@@ -5,7 +5,7 @@
   Promise.all([load(base + 'plate.jpg'), load(base + 'skybg.jpg'), load(base + 'layers.png'),
     load(base + 'hero_parts.webp'), fetch(base + 'hero_parts.json').then((r) => r.json())])
     .then(([plate, skybg, layers, parts, meta]) => {
-      window.__painted = { bg: PaintedBg({ plate, skybg, layers }), hero: PaintedHero(parts, meta) };
+      window.__painted = { bg: PaintedBg({ plate, skybg, layers }, document.getElementById('cv')), hero: PaintedHero(parts, meta) };
     })
     .catch((e) => console.error('painted lab failed to load', e));
 })();
