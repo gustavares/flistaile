@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flistaile — O Guardião dos Dois Escudos</title>
+  <meta name="description" content="Flistaile é um jogo incremental: um herói com dois escudos enfrenta criaturas, coleta ouro e fica cada vez mais forte.">
+  <meta name="theme-color" content="#0e1015">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=23">
+</head>
+<body>
+  <div class="game">
+    <!-- cenário: ocupa a maior parte da tela; zonas e informações ficam por cima dele -->
+    <section class="arena framed" id="arena" data-ac="arena">
+      <canvas id="cv" aria-label="Arena de batalha"></canvas>
+      <!-- no alto: zonas + avançar + informações da zona; logo abaixo, centralizado: o monstro -->
+      <div class="scene-top">
+        <div class="zone-bar">
+          <button class="zbtn" id="zprev" aria-label="Zona anterior">&#9664;</button>
+          <div class="zone-list" id="zoneList"></div>
+          <button class="zbtn" id="znext" aria-label="Próxima zona">&#9654;</button>
+          <label class="toggle" title="Avançar automaticamente para a próxima zona">
+            <input type="checkbox" id="autoAdv" autocomplete="off">
+            <span class="track"><span class="thumb"></span></span>
+            <span class="tlabel">Avançar</span>
+          </label>
+          <div class="zone-info">
+            <div><b id="zoneTitle">Zona 1</b> <span id="biomeName"></span></div>
+            <div id="zoneProgress"></div>
+          </div>
+        </div>
+        <div class="monster-hud">
+          <div class="mname" id="mName"></div>
+          <div class="hpbar"><div class="hpghost" id="mHpGhost"></div><div class="hpfill" id="mHpFill"></div><span id="mHpText"></span></div>
+          <div class="bosstimer" id="bossTimer" hidden><div class="btfill" id="btFill"></div><span id="btText"></span></div>
+        </div>
+      </div>
+      <div class="arena-pins" id="arenaPins"></div>
+      <div class="hint" id="hint">Clique na arena para golpear com o escudo!</div>
+      <!-- avisos: fitas heráldicas presas à arena (nunca cobrem a loja) -->
+      <div class="toasts" id="toasts"></div>
+    </section>
+
+    <!-- habilidades: coluna entre o cenário e os menus -->
+    <nav class="skills" id="skills" aria-label="Habilidades"></nav>
+
+    <!-- lado direito: recursos em cima, escudeiros e menus -->
+    <aside class="side">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/icon.svg" alt="" width="26" height="26">
+          <span>Flistaile</span>
+        </div>
+        <div class="res res-gold" title="Ouro"><span class="coin"></span><b id="gold">0</b></div>
+        <div class="resources">
+          <div class="res res-dps" title="Dano por segundo dos escudos espectrais">
+            <svg class="ri" viewBox="0 0 24 24"><path d="M5 4h14v7c0 5-3 8-7 10-4-2-7-5-7-10z" fill="#7cc4ff" stroke="#1d3a66" stroke-width="2" stroke-linejoin="round"/><path d="M9 11l3 3 3-3" fill="none" stroke="#1d3a66" stroke-width="2" stroke-linecap="round"/></svg>
+            <small>DPS</small><b id="dps">0</b></div>
+          <div class="res res-hit" title="Dano de cada golpe de escudo (clique)">
+            <svg class="ri" viewBox="0 0 24 24"><path d="M12 2l2.4 6.2L21 9l-5 4.3L17.5 20 12 16.6 6.5 20 8 13.3 3 9l6.6-.8z" fill="#ffb14a" stroke="#6b3a0a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <small>Golpe</small><b id="clickdmg">1</b></div>
+          <div class="res res-souls" title="Égides: cada uma dá +3% de dano">
+            <svg class="ri" viewBox="0 0 24 24"><path d="M12 2l8 7-8 13-8-13z" fill="#c59bff" stroke="#3d1a6b" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9h16M12 2l-3 7 3 13 3-13z" fill="none" stroke="#3d1a6b" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            <small>Égides</small><b id="souls">0</b></div>
+          <div class="res res-gems" title="Gemas: vêm das conquistas; contratam Escudeiros">
+            <svg class="ri" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z" fill="#5fe0d0" stroke="#0e4a52" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 9h20M8 3l4 6 4-6M12 9v13" fill="none" stroke="#0e4a52" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            <small>Gemas</small><b id="gems">0</b></div>
+        </div>
+      </header>
+
+      <div class="ac-bar" id="acBar">
+        <div class="ac-head">
+          <span class="ac-title">Escudeiros <small id="acCount">0/10</small></span>
+          <button class="btn gem" id="acBuy">+ Escudeiro</button>
+        </div>
+        <div class="ac-tokens" id="acTokens"></div>
+        <div class="ac-hint" id="acHint"></div>
+      </div>
+
+      <div class="shop framed">
+        <nav class="tabs" id="tabs">
+          <button data-tab="treinos" class="active">Treinos<i class="dot"></i></button>
+          <button data-tab="atributos">Atributos<i class="dot"></i></button>
+          <button data-tab="escudos">Escudos<i class="dot"></i></button>
+          <button data-tab="reliquias">Relíquias<i class="dot"></i></button>
+          <button data-tab="conquistas">Conquistas</button>
+          <button data-tab="loja" class="tab-loja">💎 Loja</button>
+          <button data-tab="stats">Estatísticas</button>
+          <button data-tab="opcoes">Opções</button>
+        </nav>
+        <div class="buy-mode" id="buyMode">
+          <span>Comprar:</span>
+          <button data-mode="1">×1</button>
+          <button data-mode="10">×10</button>
+          <button data-mode="25">×25</button>
+          <button data-mode="max">Máx</button>
+        </div>
+        <div class="panels">
+          <div class="panel active" id="panel-treinos"></div>
+          <div class="panel" id="panel-atributos"></div>
+          <div class="panel" id="panel-escudos"></div>
+          <div class="panel" id="panel-reliquias"></div>
+          <div class="panel" id="panel-conquistas"></div>
+          <div class="panel" id="panel-stats"></div>
+          <div class="panel" id="panel-opcoes"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js?v=22"></script>
+  <script src="assets/painted/painted_hero.js"></script>
+  <script src="assets/painted/painted_bg.js"></script>
+  <script src="assets/painted/boot.js"></script>
+  <script src="assets/game.js?v=24"></script>
+</body>
+</html>
