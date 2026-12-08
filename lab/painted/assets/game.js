@@ -2109,7 +2109,9 @@
     flashT = M.hit;
     const tt = t + M.seed;
     outline(true);
-    SHAPES[M.shape](M.color, tt);
+    const pg = M.shape === 'goblin' && ctx === window.__gameCtx && window.__painted && window.__painted.goblin;
+    if (pg) pg.draw(ctx, M, tt, M.color);   // lab: the painted goblin, from the same monster state
+    else SHAPES[M.shape](M.color, tt);
     if (M.boss) {
       const top = -TOPS[M.shape] - 18 + (M.shape === 'bat' ? Math.sin(tt * 3) * 10 : M.shape === 'eye' ? Math.sin(tt * 2.2) * 9 : M.shape === 'ghost' ? Math.sin(tt * 2) * 8 : 0);
       // caveira flutuando acima do chefe
